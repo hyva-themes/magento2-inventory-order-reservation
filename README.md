@@ -33,18 +33,25 @@ Nothing changes for a client that doesn't send it. When a new order has it set, 
 
 ## Installation
 
+### Everything in one step
+
+[`hyva-themes/magento2-api-gaps`](https://github.com/hyva-themes/magento2-api-gaps) installs this package, the MSI package and the packages for bundles, configurables and custom options. It works on any store, with or without MSI:
+
 ```sh
-composer require hyva-themes/magento2-inventory-order-reservation
+composer require hyva-themes/magento2-api-gaps
 bin/magento setup:upgrade
 ```
 
-On a store with MSI, install the companion package too:
+### This package alone
 
 ```sh
-composer require hyva-themes/magento2-inventory-order-reservation-msi
+composer require hyva-themes/magento2-inventory-order-reservation hyva-themes/magento2-inventory-order-reservation-msi
+bin/magento setup:upgrade
 ```
 
-The companion holds everything that touches an MSI interface, and its module loads after the MSI modules. This package itself doesn't depend on MSI or on any other Hyvä package. On a store without MSI you install it alone.
+On a store with MSI, you need the MSI package, [`hyva-themes/magento2-inventory-order-reservation-msi`](https://github.com/hyva-themes/magento2-inventory-order-reservation-msi). It holds everything that touches an MSI interface, and its module loads after the MSI modules. On a store without MSI it stays on disk and does nothing, so you can install both packages on every store. This package itself doesn't depend on MSI or on any other Hyvä package; without MSI it also works alone.
+
+The packages don't need Hyvä POS. Any project that creates orders through Magento's API can use them.
 
 ### Updating with Hyvä POS
 
